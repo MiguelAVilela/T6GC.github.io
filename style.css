@@ -13,9 +13,9 @@
   --terra-claro: #f4e1d4;
   --frio: #3f7f9a;
 
-  --text: #1f3d2b;
-  --muted: #5b7a63;
-  --off: #e6ece1;
+  --texto: #1f3d2b;
+  --suave: #5b7a63;
+  --desligado: #e6ece1;
   --sombra: 0 10px 30px rgba(31, 61, 43, 0.10);
 }
 
@@ -27,14 +27,14 @@
 
 body {
   font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  color: var(--text);
+  color: var(--texto);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 0.85rem 1rem 0.75rem;
   background-color: #eef4ea;
-  /* Caixilhos de vidro da estufa sobre um degradê de luz natural */
+  /* Caixilhos de vidro da estufa sobre um gradiente de luz natural */
   background-image:
     linear-gradient(rgba(47, 107, 69, 0.07) 2px, transparent 2px),
     linear-gradient(90deg, rgba(47, 107, 69, 0.07) 2px, transparent 2px),
@@ -43,7 +43,7 @@ body {
   background-attachment: fixed;
 }
 
-.container {
+.contentor {
   width: 100%;
   max-width: 1080px;
 }
@@ -88,7 +88,7 @@ header::after {
   z-index: 1;
 }
 
-.logo {
+.logotipo {
   width: 42px;
   height: 42px;
   flex-shrink: 0;
@@ -99,7 +99,7 @@ header::after {
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-.logo svg {
+.logotipo svg {
   width: 28px;
   height: 28px;
 }
@@ -118,14 +118,14 @@ h1 {
   margin-top: 0.2rem;
 }
 
-.badges {
+.etiquetas {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   z-index: 1;
 }
 
-.badge {
+.etiqueta {
   font-size: 0.8rem;
   padding: 0.4rem 0.8rem;
   border-radius: 999px;
@@ -138,21 +138,21 @@ h1 {
   gap: 0.45rem;
 }
 
-.dot {
+.ponto {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: #e08b62;
 }
 
-.dot.online {
+.ponto.online {
   background: #a6e39a;
   box-shadow: 0 0 0 3px rgba(166, 227, 154, 0.25), 0 0 10px #a6e39a;
 }
 
 /* ---------- Cartões (painéis de vidro) ---------- */
 
-.card {
+.cartao {
   background: var(--vidro);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -181,9 +181,9 @@ h1 {
   background: linear-gradient(90deg, var(--vidro-borda), transparent);
 }
 
-/* ---------- Barra de status ---------- */
+/* ---------- Barra de estado ---------- */
 
-.barra-status {
+.barra-estado {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -192,19 +192,19 @@ h1 {
   padding: 0.75rem 1.25rem !important;
 }
 
-.status-info {
+.estado-info {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.6rem;
 }
 
-.status-titulo {
+.estado-titulo {
   font-weight: 700;
-  color: var(--muted);
+  color: var(--suave);
 }
 
-.status-valor {
+.estado-valor {
   font-weight: 800;
   padding: 0.3rem 0.85rem;
   border-radius: 999px;
@@ -213,7 +213,7 @@ h1 {
   border: 1px solid rgba(79, 154, 94, 0.3);
 }
 
-.btn-modo {
+.botao-modo {
   width: auto;
   padding: 0.6rem 1.2rem;
   font-size: 0.9rem;
@@ -221,33 +221,33 @@ h1 {
   color: #ffffff;
 }
 
-.btn-modo::before {
+.botao-modo::before {
   content: '🌱 ';
 }
 
-.btn-modo.manual {
+.botao-modo.manual {
   background-color: var(--terra);
   color: #ffffff;
 }
 
-.btn-modo.manual::before {
+.botao-modo.manual::before {
   content: '✋ ';
 }
 
 /* ---------- Sensores ---------- */
 
-.grid-sensores {
+.grelha-sensores {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
 }
 
-.sensor-card {
+.cartao-sensor {
   position: relative;
   overflow: hidden;
 }
 
-.sensor-card::before {
+.cartao-sensor::before {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
@@ -255,12 +255,12 @@ h1 {
   background: linear-gradient(90deg, var(--terra), #e0a26f);
 }
 
-.sensor-card.umidade::before {
+.cartao-sensor.humidade::before {
   background: linear-gradient(90deg, var(--frio), #7fb8c9);
 }
 
-.sensor-label {
-  color: var(--muted);
+.sensor-rotulo {
+  color: var(--suave);
   font-size: 0.95rem;
   font-weight: 700;
   margin-bottom: 0.2rem;
@@ -277,27 +277,27 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Controles ---------- */
+/* ---------- controles ---------- */
 
-.grid-controles {
+.grelha-controles {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
 }
 
-.controle-card {
+.cartao-controle {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.controle-card:hover {
+.cartao-controle:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 34px rgba(31, 61, 43, 0.14);
 }
 
-.controle-card.ativo {
+.cartao-controle.ativo {
   border-color: rgba(79, 154, 94, 0.55);
   background: rgba(227, 240, 220, 0.85);
 }
@@ -312,7 +312,7 @@ h1 {
 .controle-nome {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--text);
+  color: var(--texto);
 }
 
 .estado-texto {
@@ -320,14 +320,14 @@ h1 {
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--suave);
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
-  background: var(--off);
+  background: var(--desligado);
   white-space: nowrap;
 }
 
-.controle-card.ativo .estado-texto {
+.cartao-controle.ativo .estado-texto {
   color: #ffffff;
   background: var(--verde-folha);
 }
@@ -338,24 +338,24 @@ h1 {
   gap: 0.5rem;
 }
 
-.grupo-botoes-peltier button {
+.grupo-botoes-peltier botao {
   white-space: nowrap;
   padding-left: 0.5rem;
   padding-right: 0.5rem;
 }
 
-.grupo-botoes-peltier button:last-child {
+.grupo-botoes-peltier botao:last-child {
   grid-column: span 2;
 }
 
-.controle-card.ativo button:not(.ligado) {
+.cartao-controle.ativo botao:not(.ligado) {
   background-color: rgba(255, 255, 255, 0.8);
   border-color: var(--vidro-borda);
 }
 
 /* ---------- Botões ---------- */
 
-button {
+botao {
   width: 100%;
   padding: 0.7rem;
   border: 1px solid transparent;
@@ -365,33 +365,33 @@ button {
   font-weight: 700;
   cursor: pointer;
   color: var(--verde-escuro);
-  background-color: var(--off);
+  background-color: var(--desligado);
   transition: background-color 0.2s ease, transform 0.1s ease, filter 0.2s ease;
 }
 
-button:hover {
+botao:hover {
   filter: brightness(0.96);
 }
 
-button:active {
+botao:active {
   transform: scale(0.98);
 }
 
-button:focus-visible {
+botao:focus-visible {
   outline: 3px solid var(--verde-broto);
   outline-offset: 2px;
 }
 
-button.ligado {
+botao.ligado {
   background-color: var(--verde-folha);
   color: #ffffff;
 }
 
-#btn-peltier-heat.ligado {
+#botao-peltier-aquecer.ligado {
   background-color: var(--terra);
 }
 
-#btn-peltier-cool.ligado {
+#botao-peltier-arrefecer.ligado {
   background-color: var(--frio);
 }
 
@@ -401,7 +401,7 @@ footer {
   margin-top: 0.75rem;
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--muted);
+  color: var(--suave);
   text-align: center;
 }
 
@@ -410,7 +410,7 @@ footer::before {
 }
 
 @media (max-width: 900px) {
-  .grid-controles {
+  .grelha-controles {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -420,7 +420,7 @@ footer::before {
 }
 
 @media (max-width: 560px) {
-  .grid-controles {
+  .grelha-controles {
     grid-template-columns: 1fr;
   }
 }
