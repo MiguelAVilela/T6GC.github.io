@@ -1,108 +1,108 @@
-const BROKER_URL = 'wss://broker.hivemq.com:8884/mqtt';
+const URL_BROKER = 'wss://broker.hivemq.com:8884/mqtt';
 const PREFIXO = 'miguelavilela/t6gc';
 const TOPICOS = [
   'sensores', 'status', 'modo/state', 'estufa/status',
   'ventoinha/state', 'lampada/state', 'bomba/state', 'peltier/state'
 ];
-const ROTULOS_PELTIER = { HEAT: 'Esquentando', COOL: 'Esfriando', OFF: 'Desligada' };
+const ROTULOS_PELTIER = { HEAT: 'A aquecer', COOL: 'A arrefecer', OFF: 'Desligada' };
 
-const $ = (id) => document.getElementById(id);
+const obterElemento = (id) => document.getElementById(id);
 
 let modoAutomatico = true;
 const estados = { ventoinha: false, lampada: false, bomba: false, peltier: 'OFF' };
 
-const client = mqtt.connect(BROKER_URL, {
+const clienteMqtt = mqtt.connect(URL_BROKER, {
   clientId: 'web_t6gc_' + Math.random().toString(16).substring(2, 10),
   clean: true,
   reconnectPeriod: 3000,
   connectTimeout: 10000
 });
 
-client.on('connect', () => {
-  $('dot-broker').classList.add('online');
-  $('txt-broker').textContent = 'Broker Conectado';
-  TOPICOS.forEach((t) => client.subscribe(`${PREFIXO}/${t}`));
+clienteMqtt.on('connect', () => {
+  obterElemento('ponto-broker').classList.add('online');
+  obterElemento('texto-broker').textContent = 'Broker Conectado';
+  TOPICOS.forEach((topico) => clienteMqtt.subscribe(`${PREFIXO}/${topico}`));
 });
 
-client.on('error', (err) => {
-  console.error('Erro na conexão MQTT:', err);
-  $('txt-broker').textContent = 'Erro no Broker';
+clienteMqtt.on('error', (erro) => {
+  console.error('Erro na ligação MQTT:', erro);
+  obterElemento('texto-broker').textContent = 'Erro no Broker';
 });
 
-client.on('close', () => {
-  $('dot-broker').classList.remove('online');
-  $('txt-broker').textContent = 'Reconectando...';
+clienteMqtt.on('close', () => {
+  obterElemento('ponto-broker').classList.remove('online');
+  obterElemento('texto-broker').textContent = 'A religar...';
 });
 
-client.on('message', (topic, message) => {
-  const payload = message.toString();
+clienteMqtt.on('message', (topico, mensagem) => {
+  const carga = mensagem.toString();
 
-  if (topic === `${PREFIXO}/sensores`) {
+  if (topico === `${PREFIXO}/sensores`) {
     try {
-      const { temperatura, umidade } = JSON.parse(payload);
-      $('valor-temp').textContent = `${temperatura.toFixed(1)} °C`;
-      $('valor-umid').textContent = `${umidade.toFixed(1)} %`;
-      $('ultima-atualizacao').textContent = `Última leitura às ${new Date().toLocaleTimeString('pt-BR')}`;
-    } catch (e) {
-      console.error('Erro ao ler JSON dos sensores:', e);
+      const { temperatura, umidade } = JSON.parse(carga);
+      obterElemento('valor-temp').textContent = `${temperatura.toFixed(1)} °C`;
+      obterElemento('valor-umid').textContent = `${umidade.toFixed(1)} %`;
+      obterElemento('ultima-atualizacao').textContent = `Última leitura às ${new Date().toLocaleTimeString('pt-PT')}`;
+    } catch (erro) {
+      console.error('Erro ao ler JSON dos sensores:', erro);
     }
-  } else if (topic === `${PREFIXO}/status`) {
-    const online = payload === 'online';
-    $('dot-esp').classList.toggle('online', online);
-    $('txt-esp').textContent = online ? 'ESP32 Online' : 'ESP32 Offline';
-  } else if (topic === `${PREFIXO}/modo/state`) {
-    atualizarModo(payload === 'AUTO');
-  } else if (topic === `${PREFIXO}/estufa/status`) {
-    $('status-estufa').textContent = payload;
-  } else if (topic === `${PREFIXO}/peltier/state`) {
-    atualizarInterfacePeltier(payload);
-  } else if (topic.endsWith('/state')) {
-    const dispositivo = topic.split('/').at(-2);
-    if (dispositivo in estados) atualizarInterface(dispositivo, payload === 'ON');
+  } else if (topico === `${PREFIXO}/status`) {
+    const online = carga === 'online';
+    obterElemento('ponto-esp').classList.toggle('online', online);
+    obterElemento('texto-esp').textContent = online ? 'ESP32 Online' : 'ESP32 Offline';
+  } else if (topico === `${PREFIXO}/modo/state`) {
+    atualizarModo(carga === 'AUTO');
+  } else if (topico === `${PREFIXO}/estufa/status`) {
+    obterElemento('estado-estufa').textContent = carga;
+  } else if (topico === `${PREFIXO}/peltier/state`) {
+    atualizarInterfacePeltier(carga);
+  } else if (topico.endsWith('/state')) {
+    const dispositivo = topico.split('/').at(-2);
+    if (dispositivo in estados) atualizarInterface(dispositivo, carga === 'ON');
   }
 });
 
-function atualizarModo(auto) {
-  modoAutomatico = auto;
-  const btn = $('btn-modo');
-  btn.textContent = auto ? 'Modo: Automático' : 'Modo: Manual';
-  btn.classList.toggle('manual', !auto);
+function atualizarModo(automatico) {
+  modoAutomatico = automatico;
+  const botao = obterElemento('botao-modo');
+  botao.textContent = automatico ? 'Modo: Automático' : 'Modo: Manual';
+  botao.classList.toggle('manual', !automatico);
 }
 
 function atualizarInterface(dispositivo, ligado) {
   estados[dispositivo] = ligado;
-  $(`card-${dispositivo}`).classList.toggle('ativo', ligado);
-  $(`status-${dispositivo}`).textContent = ligado ? 'Ligada' : 'Desligada';
-  const btn = $(`btn-${dispositivo}`);
-  btn.textContent = ligado ? 'Desligar' : 'Ligar';
-  btn.classList.toggle('ligado', ligado);
+  obterElemento(`cartao-${dispositivo}`).classList.toggle('ativo', ligado);
+  obterElemento(`estado-${dispositivo}`).textContent = ligado ? 'Ligada' : 'Desligada';
+  const botao = obterElemento(`botao-${dispositivo}`);
+  botao.textContent = ligado ? 'Desligar' : 'Ligar';
+  botao.classList.toggle('ligado', ligado);
 }
 
 function atualizarInterfacePeltier(modo) {
   estados.peltier = ROTULOS_PELTIER[modo] ? modo : 'OFF';
-  $('card-peltier').classList.toggle('ativo', estados.peltier !== 'OFF');
-  $('btn-peltier-heat').classList.toggle('ligado', estados.peltier === 'HEAT');
-  $('btn-peltier-cool').classList.toggle('ligado', estados.peltier === 'COOL');
-  $('status-peltier').textContent = ROTULOS_PELTIER[estados.peltier];
+  obterElemento('cartao-peltier').classList.toggle('ativo', estados.peltier !== 'OFF');
+  obterElemento('botao-peltier-aquecer').classList.toggle('ligado', estados.peltier === 'HEAT');
+  obterElemento('botao-peltier-arrefecer').classList.toggle('ligado', estados.peltier === 'COOL');
+  obterElemento('estado-peltier').textContent = ROTULOS_PELTIER[estados.peltier];
 }
 
-$('btn-modo').addEventListener('click', () => {
-  client.publish(`${PREFIXO}/modo/set`, modoAutomatico ? 'MANUAL' : 'AUTO');
+obterElemento('botao-modo').addEventListener('click', () => {
+  clienteMqtt.publish(`${PREFIXO}/modo/set`, modoAutomatico ? 'MANUAL' : 'AUTO');
 });
 
 document.querySelectorAll('button[data-dispositivo]').forEach((botao) => {
   botao.addEventListener('click', () => {
-    const disp = botao.dataset.dispositivo;
-    const novo = !estados[disp];
-    client.publish(`${PREFIXO}/${disp}/set`, novo ? 'ON' : 'OFF');
-    atualizarInterface(disp, novo);
+    const dispositivo = botao.dataset.dispositivo;
+    const novoEstado = !estados[dispositivo];
+    clienteMqtt.publish(`${PREFIXO}/${dispositivo}/set`, novoEstado ? 'ON' : 'OFF');
+    atualizarInterface(dispositivo, novoEstado);
   });
 });
 
 document.querySelectorAll('button[data-peltier]').forEach((botao) => {
   botao.addEventListener('click', () => {
     const modo = botao.dataset.peltier;
-    client.publish(`${PREFIXO}/peltier/set`, modo);
+    clienteMqtt.publish(`${PREFIXO}/peltier/set`, modo);
     atualizarInterfacePeltier(modo);
   });
 });
